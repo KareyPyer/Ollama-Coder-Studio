@@ -1,0 +1,974 @@
+{
+  "version": "2.0",
+  "metadata": {
+    "author": "Ollama Coder Studio",
+    "description": "Jardin de prompts pour modèles de code locaux - 76 prompts organisés",
+    "created": "2026-12-04"
+  },
+  "variables_globales": {
+    "auteur": "Explorateur du Réel Vivant",
+    "projet_defaut": "mon_projet",
+    "style_commentaire": "clair et pédagogique",
+    "langue_explication": "français"
+  },
+  "categories": [
+    {
+      "id": "algorithmes",
+      "nom": "🧮 Algorithmes & structures",
+      "description": "Structures de données et algorithmes classiques",
+      "icone": "🧮",
+      "couleur": "#4f9cf9",
+      "prompts": [
+        {
+          "id": "fonction_utilitaire",
+          "titre": "Fonction utilitaire",
+          "description": "Fonction avec gestion d'erreurs",
+          "contenu": "Écris en {lang} une fonction qui {description_fonction}, avec gestion des erreurs et commentaires dans un style {style_commentaire}.",
+          "tags": ["utilitaire", "base", "erreurs"],
+          "variables_locales": {"description_fonction": "[décris ce qu'elle fait]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "quicksort",
+          "titre": "Tri rapide (quicksort)",
+          "description": "Implémentation avec pivot médian",
+          "contenu": "Implémente l'algorithme quicksort en {lang}, avec pivot médian de trois et un exemple d'utilisation. Le code doit être {style_commentaire}.",
+          "tags": ["tri", "récursif", "algorithme"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "recherche_binaire",
+          "titre": "Recherche binaire",
+          "description": "Recherche itérative sur tableau trié",
+          "contenu": "Écris en {lang} une recherche binaire itérative sur un tableau trié, en renvoyant l'indice ou -1 si non trouvé.",
+          "tags": ["recherche", "binaire", "tri"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "fibonacci_memoise",
+          "titre": "Fibonacci mémoïsé",
+          "description": "Calcul rapide avec mémoïsation",
+          "contenu": "Écris en {lang} une fonction Fibonacci avec mémoïsation, capable de calculer F(90) rapidement. Ajoute des commentaires expliquant la complexité.",
+          "tags": ["récursif", "mémoïsation", "optimisation"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": true,
+          "usage_count": 0
+        },
+        {
+          "id": "cache_lru",
+          "titre": "Cache LRU",
+          "description": "Cache à capacité fixe O(1)",
+          "contenu": "Implémente en {lang} un cache LRU de capacité fixe avec opérations get et put en O(1), avec une classe complète et des tests.",
+          "tags": ["cache", "LRU", "structure", "O(1)"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "pile_file",
+          "titre": "Pile et file génériques",
+          "description": "Structures LIFO et FIFO",
+          "contenu": "Implémente en {lang} une pile et une file génériques avec push, pop, peek, taille et tests unitaires.",
+          "tags": ["pile", "file", "LIFO", "FIFO", "générique"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "liste_chainee",
+          "titre": "Liste chaînée",
+          "description": "Liste simplement chaînée complète",
+          "contenu": "Implémente en {lang} une liste simplement chaînée avec insertion, suppression, recherche et inversion, avec des méthodes chaînables.",
+          "tags": ["liste", "chaînée", "structure"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "dijkstra",
+          "titre": "Graphe : plus court chemin",
+          "description": "Algorithme de Dijkstra",
+          "contenu": "Implémente l'algorithme de Dijkstra en {lang} sur un graphe pondéré représenté par liste d'adjacence, avec reconstruction du chemin.",
+          "tags": ["graphe", "Dijkstra", "plus court chemin", "pondéré"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "crible_eratosthene",
+          "titre": "Nombres premiers (crible)",
+          "description": "Crible d'Ératosthène",
+          "contenu": "Écris en {lang} un crible d'Ératosthène renvoyant tous les nombres premiers jusqu'à N, optimisé en mémoire.",
+          "tags": ["premiers", "crible", "Ératosthène", "math"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "palindrome_anagramme",
+          "titre": "Palindrome / anagramme",
+          "description": "Détection de palindromes et anagrammes",
+          "contenu": "Écris en {lang} deux fonctions : est_palindrome (en ignorant casse et ponctuation) et sont_anagrammes, avec des exemples.",
+          "tags": ["palindrome", "anagramme", "chaînes"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "web_api",
+      "nom": "🌐 Web & API",
+      "description": "Serveurs, clients et protocoles web",
+      "icone": "🌐",
+      "couleur": "#27ae60",
+      "prompts": [
+        {
+          "id": "serveur_rest_crud",
+          "titre": "Serveur REST CRUD",
+          "description": "Serveur minimal avec CRUD en mémoire",
+          "contenu": "Écris en {lang} un serveur REST minimal gérant un CRUD sur une ressource « {ressource} » stockée en mémoire, avec codes HTTP corrects.",
+          "tags": ["REST", "API", "serveur", "CRUD"],
+          "variables_locales": {"ressource": "tâches"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "client_http_retry",
+          "titre": "Client HTTP avec retry",
+          "description": "Client avec backoff exponentiel",
+          "contenu": "Écris en {lang} un client HTTP avec timeout, nouvelle tentative exponentielle (backoff) et gestion des erreurs.",
+          "tags": ["HTTP", "client", "retry", "backoff"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "scraper_web",
+          "titre": "Scraper de page web",
+          "description": "Extraction de liens et titres",
+          "contenu": "Écris en {lang} un script qui télécharge une page web et extrait tous les liens et titres, en respectant robots.txt et un délai entre requêtes.",
+          "tags": ["scraper", "web", "extraction", "robots.txt"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "auth_jwt",
+          "titre": "Authentification JWT",
+          "description": "Génération et vérification JWT HS256",
+          "contenu": "Montre en {lang} comment générer et vérifier un jeton JWT signé (HS256) avec expiration, avec un exemple complet.",
+          "tags": ["JWT", "authentification", "sécurité", "HS256"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "formulaire_responsive",
+          "titre": "Formulaire HTML responsive",
+          "description": "Page HTML/CSS avec validation JS",
+          "contenu": "Crée une page HTML/CSS responsive avec un formulaire de contact (nom, email, message) et validation JavaScript côté client.",
+          "tags": ["HTML", "CSS", "responsive", "formulaire", "validation"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "websocket_chat",
+          "titre": "WebSocket : chat",
+          "description": "Serveur et client chat multi-utilisateurs",
+          "contenu": "Écris en {lang} un serveur et un client de chat WebSocket multi-utilisateurs avec diffusion des messages.",
+          "tags": ["WebSocket", "chat", "serveur", "client", "temps réel"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "client_api_json",
+          "titre": "Client d'API JSON",
+          "description": "Client GET/POST avec gestion d'erreurs",
+          "contenu": "Écris en {lang} un petit client pour une API JSON : fonction GET, POST, gestion du statut et du JSON invalide.",
+          "tags": ["API", "JSON", "client", "GET", "POST"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "donnees_fichiers",
+      "nom": "📁 Données & fichiers",
+      "description": "Manipulation de fichiers et formats de données",
+      "icone": "📁",
+      "couleur": "#f39c12",
+      "prompts": [
+        {
+          "id": "lire_ecrire_json",
+          "titre": "Lire/écrire du JSON",
+          "description": "Fonctions robustes JSON UTF-8",
+          "contenu": "Écris en {lang} des fonctions robustes de lecture et d'écriture de fichiers JSON (encodage UTF-8, écriture atomique).",
+          "tags": ["JSON", "fichier", "UTF-8", "atomique"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "csv_vers_json",
+          "titre": "CSV vers JSON",
+          "description": "Convertisseur en ligne de commande",
+          "contenu": "Écris en {lang} un convertisseur CSV vers JSON en ligne de commande, gérant les guillemets et séparateurs configurables.",
+          "tags": ["CSV", "JSON", "convertisseur", "CLI"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "analyseur_logs",
+          "titre": "Analyse de fichier log",
+          "description": "Comptage de niveaux et top 10",
+          "contenu": "Écris en {lang} un analyseur de fichier de logs qui compte les niveaux (INFO/WARN/ERROR) et affiche le top 10 des messages.",
+          "tags": ["logs", "analyse", "comptage", "statistiques"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "renommage_masse",
+          "titre": "Renommage en masse",
+          "description": "Script avec regex et dry-run",
+          "contenu": "Écris en {lang} un script de renommage en masse de fichiers par motif (regex), avec mode simulation (dry-run).",
+          "tags": ["fichiers", "renommage", "regex", "dry-run"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "sauvegarde_incrementale",
+          "titre": "Sauvegarde incrémentale",
+          "description": "Basée sur date et hash SHA-256",
+          "contenu": "Écris en {lang} un script de sauvegarde incrémentale d'un dossier basé sur la date de modification et un hash SHA-256.",
+          "tags": ["sauvegarde", "incrémental", "SHA-256", "backup"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "sqlite_crud",
+          "titre": "SQLite : CRUD",
+          "description": "Couche d'accès complète",
+          "contenu": "Écris en {lang} une couche d'accès SQLite avec création de table, insertion, lecture, mise à jour, suppression, requêtes paramétrées.",
+          "tags": ["SQLite", "CRUD", "base de données", "SQL"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "doublons_fichiers",
+          "titre": "Doublons de fichiers",
+          "description": "Détection par taille puis hash",
+          "contenu": "Écris en {lang} un script qui détecte les fichiers en double dans un dossier (taille puis hash) et les liste sans rien supprimer.",
+          "tags": ["doublons", "fichiers", "hash", "détection"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "requete_sql_complexe",
+          "titre": "Requête SQL complexe",
+          "description": "Jointures, GROUP BY, fenêtrage",
+          "contenu": "Écris une requête SQL avec jointures, GROUP BY, HAVING et une fonction de fenêtrage pour classer des ventes par région. Schéma : {schema_tables}.",
+          "tags": ["SQL", "jointures", "GROUP BY", "fenêtrage"],
+          "variables_locales": {"schema_tables": "[décris les tables]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "debogage_revue",
+      "nom": "🔍 Débogage & revue",
+      "description": "Analyse de bugs et revue de code",
+      "icone": "🔍",
+      "couleur": "#e74c3c",
+      "prompts": [
+        {
+          "id": "trouver_bug",
+          "titre": "Trouver le bug",
+          "description": "Diagnostic et correction",
+          "contenu": "Voici du code {lang} qui ne fonctionne pas. Trouve le bug, explique-le et donne le code corrigé :\n{code}",
+          "tags": ["débogage", "bug", "erreur", "correction"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": true,
+          "usage_count": 0
+        },
+        {
+          "id": "revue_code",
+          "titre": "Revue de code",
+          "description": "Analyse complète avec correctifs",
+          "contenu": "Fais une revue du code {lang} suivant (bugs, lisibilité, performances, sécurité) et propose des correctifs :\n{code}",
+          "tags": ["revue", "qualité", "sécurité", "performance"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "expliquer_ligne_par_ligne",
+          "titre": "Expliquer ligne par ligne",
+          "description": "Explication pédagogique",
+          "contenu": "Explique ce code {lang} ligne par ligne, de façon pédagogique :\n{code}",
+          "tags": ["explication", "pédagogie", "compréhension"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "analyser_erreur",
+          "titre": "Analyser une erreur",
+          "description": "Diagnostic de message d'erreur",
+          "contenu": "J'obtiens cette erreur en {lang}. Explique la cause probable et comment la corriger :\n{erreur}",
+          "tags": ["erreur", "diagnostic", "correction"],
+          "variables_locales": {"erreur": "[colle le message d'erreur]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "complexite_algorithmique",
+          "titre": "Complexité algorithmique",
+          "description": "Analyse temporelle et spatiale",
+          "contenu": "Analyse la complexité temporelle et spatiale du code {lang} suivant et propose une version plus efficace :\n{code}",
+          "tags": ["complexité", "O(n)", "optimisation", "performance"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "failles_securite",
+          "titre": "Failles de sécurité",
+          "description": "Audit de sécurité complet",
+          "contenu": "Audite ce code {lang} à la recherche de failles de sécurité (injections, entrées non validées, secrets en dur) et propose des correctifs :\n{code}",
+          "tags": ["sécurité", "audit", "injection", "vulnérabilité"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "fuites_memoire",
+          "titre": "Fuites mémoire / ressources",
+          "description": "Détection et correction",
+          "contenu": "Repère dans ce code {lang} les fuites de mémoire ou de ressources (fichiers, sockets) et corrige-les :\n{code}",
+          "tags": ["mémoire", "fuite", "ressources", "correction"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "refactoring_tests",
+      "nom": "🔧 Refactoring & tests",
+      "description": "Amélioration de code et tests unitaires",
+      "icone": "🔧",
+      "couleur": "#9b59b6",
+      "prompts": [
+        {
+          "id": "refactoriser",
+          "titre": "Refactoriser",
+          "description": "Amélioration sans changement de comportement",
+          "contenu": "Refactorise ce code {lang} : noms explicites, fonctions courtes, suppression des duplications, sans changer le comportement :\n{code}",
+          "tags": ["refactoring", "qualité", "lisibilité", "maintenance"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "tests_unitaires",
+          "titre": "Tests unitaires",
+          "description": "Tests complets cas nominaux/limites/erreurs",
+          "contenu": "Écris des tests unitaires complets en {lang} (cas nominaux, limites, erreurs) pour ce code :\n{code}",
+          "tags": ["tests", "unitaires", "couverture", "qualité"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "ajouter_docstrings",
+          "titre": "Ajouter des docstrings",
+          "description": "Documentation complète",
+          "contenu": "Ajoute une documentation complète (docstrings/commentaires) à ce code {lang} :\n{code}",
+          "tags": ["documentation", "docstrings", "commentaires"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "typage_statique",
+          "titre": "Typage statique",
+          "description": "Annotations de types",
+          "contenu": "Ajoute des annotations de types à ce code {lang} et signale les incohérences :\n{code}",
+          "tags": ["types", "annotations", "typage", "static"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "convertir_langage",
+          "titre": "Convertir vers un autre langage",
+          "description": "Traduction avec idiomes",
+          "contenu": "Convertis ce code {lang} vers {langage_cible} en gardant le même comportement et en utilisant les idiomes du langage cible :\n{code}",
+          "tags": ["conversion", "traduction", "langage", "idiomes"],
+          "variables_locales": {"code": "[colle ton code ici]", "langage_cible": "[langage cible]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "programmation_objet",
+          "titre": "Programmation orientée objet",
+          "description": "Transformation procédural → OOP",
+          "contenu": "Transforme ce code procédural {lang} en une conception orientée objet propre (classes, responsabilités, interfaces) :\n{code}",
+          "tags": ["OOP", "classes", "objet", "architecture"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "gestion_erreurs",
+          "titre": "Gestion d'erreurs",
+          "description": "Amélioration exceptions et nettoyage",
+          "contenu": "Améliore la gestion des erreurs de ce code {lang} (exceptions spécifiques, messages clairs, nettoyage des ressources) :\n{code}",
+          "tags": ["erreurs", "exceptions", "robustesse", "cleanup"],
+          "variables_locales": {"code": "[colle ton code ici]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "embarque_hardware",
+      "nom": "🔌 Embarqué & hardware",
+      "description": "Microcontrôleurs, FPGA et protocoles bas niveau",
+      "icone": "🔌",
+      "couleur": "#16a085",
+      "prompts": [
+        {
+          "id": "clignotement_non_bloquant",
+          "titre": "Clignotement non bloquant",
+          "description": "LED sans delay() bloquant",
+          "contenu": "Écris en {lang} un programme pour ESP32 qui fait clignoter une LED sans delay() bloquant, avec une période réglable.",
+          "tags": ["ESP32", "LED", "non-bloquant", "temps réel"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "capteur_i2c",
+          "titre": "Capteur I2C",
+          "description": "Driver avec gestion d'erreurs bus",
+          "contenu": "Écris en {lang} un driver de lecture d'un capteur I2C (adresse configurable) avec gestion des erreurs de bus et conversion des valeurs brutes.",
+          "tags": ["I2C", "capteur", "driver", "bus"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "machine_etats_uart",
+          "titre": "Machine à états UART",
+          "description": "Analyseur de trames par FSM",
+          "contenu": "Écris en {lang} un analyseur de trames UART par machine à états (octet de début, longueur, données, checksum).",
+          "tags": ["UART", "machine à états", "FSM", "trames"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "pwm_rampe",
+          "titre": "PWM & rampe",
+          "description": "Signal PWM avec rampe progressive",
+          "contenu": "Écris en {lang} un programme générant un signal PWM avec rampe progressive de rapport cyclique sur une broche.",
+          "tags": ["PWM", "rampe", "signal", "broche"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "anti_rebond_bouton",
+          "titre": "Anti-rebond bouton",
+          "description": "Détection clic court/long/double",
+          "contenu": "Écris en {lang} une gestion d'un bouton avec anti-rebond logiciel, détection de clic court, long et double-clic.",
+          "tags": ["bouton", "anti-rebond", "détection", "GPIO"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "lecture_adc_filtree",
+          "titre": "Lecture ADC filtrée",
+          "description": "Moyenne glissante et filtre exponentiel",
+          "contenu": "Écris en {lang} la lecture d'un ADC avec moyenne glissante et filtre exponentiel, et conversion en unités physiques.",
+          "tags": ["ADC", "filtrage", "moyenne", "conversion"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "mqtt_wifi_esp32",
+          "titre": "MQTT + Wi-Fi (ESP32)",
+          "description": "Connexion auto et publication périodique",
+          "contenu": "Écris en {lang} un programme ESP32 qui se connecte au Wi-Fi, se reconnecte automatiquement et publie une mesure toutes les 10 s sur MQTT.",
+          "tags": ["ESP32", "Wi-Fi", "MQTT", "IoT", "reconnexion"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "bus_spi",
+          "titre": "Bus SPI",
+          "description": "Driver SPI générique",
+          "contenu": "Écris en {lang} un driver SPI générique (mode, fréquence, chip select) avec fonctions read_reg et write_reg.",
+          "tags": ["SPI", "driver", "registre", "bus"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "fpga_machine_etats",
+          "titre": "FPGA : machine à états",
+          "description": "FSM 3 états avec reset synchrone",
+          "contenu": "Écris en {lang} une machine à états finis (3 états) avec reset synchrone, entrées et sorties, et un banc de test.",
+          "tags": ["FPGA", "FSM", "reset", "banc de test", "VHDL", "Verilog"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "fpga_compteur_diviseur",
+          "titre": "FPGA : compteur et diviseur",
+          "description": "Compteur 8 bits et diviseur d'horloge",
+          "contenu": "Écris en {lang} un compteur 8 bits avec enable, reset synchrone et un diviseur d'horloge paramétrable.",
+          "tags": ["FPGA", "compteur", "diviseur", "horloge"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "decodage_protocole",
+          "titre": "Décodage de protocole",
+          "description": "Décodeur de trames avec CRC",
+          "contenu": "Écris en {lang} un décodeur de trames pour {protocole} à partir d'un flux d'octets, avec vérification CRC.",
+          "tags": ["protocole", "décodeur", "CRC", "trames"],
+          "variables_locales": {"protocole": "[nom du protocole]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "scripts_systeme",
+      "nom": "⚙️ Scripts & système",
+      "description": "Automatisation, Docker, Git et tâches planifiées",
+      "icone": "⚙️",
+      "couleur": "#34495e",
+      "prompts": [
+        {
+          "id": "script_sauvegarde",
+          "titre": "Script de sauvegarde",
+          "description": "Archive datée avec rotation",
+          "contenu": "Écris un script {lang} de sauvegarde d'un dossier vers une archive datée, avec rotation des 7 dernières sauvegardes.",
+          "tags": ["sauvegarde", "archive", "rotation", "backup"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "surveillance_service",
+          "titre": "Surveillance de service",
+          "description": "Vérification et relance automatique",
+          "contenu": "Écris en {lang} un script qui vérifie qu'un service répond et le relance en cas d'échec, avec journalisation.",
+          "tags": ["surveillance", "service", "relance", "monitoring"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "dockerfile_optimise",
+          "titre": "Dockerfile optimisé",
+          "description": "Multi-étapes avec utilisateur non root",
+          "contenu": "Écris un Dockerfile multi-étapes optimisé pour une application {application}, avec utilisateur non root.",
+          "tags": ["Docker", "Dockerfile", "multi-étapes", "sécurité"],
+          "variables_locales": {"application": "[décris l'application]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "docker_compose",
+          "titre": "docker-compose",
+          "description": "Stack web + DB + reverse proxy",
+          "contenu": "Écris un docker-compose.yml pour une application web, une base de données et un reverse proxy, avec volumes et réseau dédié.",
+          "tags": ["docker-compose", "stack", "volumes", "réseau"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "makefile",
+          "titre": "Makefile",
+          "description": "Cibles build, test, clean, lint",
+          "contenu": "Écris un Makefile pour un projet {lang} avec cibles build, test, clean et lint.",
+          "tags": ["Makefile", "build", "test", "automation"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "hook_git_precommit",
+          "titre": "Hook Git pre-commit",
+          "description": "Linter avant commit",
+          "contenu": "Écris un hook Git pre-commit en {lang} qui lance le linter et refuse le commit en cas d'erreur.",
+          "tags": ["Git", "hook", "pre-commit", "linter"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "tache_planifiee",
+          "titre": "Tâche planifiée",
+          "description": "Cron avec verrou et journal",
+          "contenu": "Écris un script {lang} destiné à une tâche cron/planifiée, avec verrou anti-exécution simultanée et journal.",
+          "tags": ["cron", "planification", "verrou", "journal"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "interfaces_jeux",
+      "nom": "🎮 Interfaces & jeux",
+      "description": "GUI, CLI et jeux interactifs",
+      "icone": "🎮",
+      "couleur": "#e67e22",
+      "prompts": [
+        {
+          "id": "gui_tkinter",
+          "titre": "GUI Tkinter",
+          "description": "Application avec menus et raccourcis",
+          "contenu": "Écris en Python une petite application Tkinter {application} avec menus, raccourcis clavier et gestion propre de la fermeture.",
+          "tags": ["Tkinter", "GUI", "menus", "raccourcis"],
+          "variables_locales": {"application": "[décris l'application]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "cli_sous_commandes",
+          "titre": "CLI avec sous-commandes",
+          "description": "Outil en ligne de commande complet",
+          "contenu": "Écris en {lang} un outil en ligne de commande avec sous-commandes, options, aide intégrée et codes de sortie.",
+          "tags": ["CLI", "sous-commandes", "options", "aide"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "jeu_snake",
+          "titre": "Jeu Snake",
+          "description": "Snake avec score et vitesse croissante",
+          "contenu": "Écris le jeu Snake en {lang} avec score, vitesse croissante et fin de partie.",
+          "tags": ["jeu", "Snake", "score", "vitesse"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "morpion_ia",
+          "titre": "Morpion avec IA",
+          "description": "Morpion avec adversaire minimax",
+          "contenu": "Écris un jeu de morpion en {lang} avec un adversaire IA basé sur l'algorithme minimax.",
+          "tags": ["jeu", "morpion", "IA", "minimax"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "tableau_bord",
+          "titre": "Tableau de bord",
+          "description": "Dashboard CPU/mémoire temps réel",
+          "contenu": "Écris en {lang} un tableau de bord qui affiche en temps réel l'utilisation CPU et mémoire sous forme de graphique.",
+          "tags": ["dashboard", "CPU", "mémoire", "graphique", "temps réel"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "barre_progression_cli",
+          "titre": "Barre de progression CLI",
+          "description": "Progression avec pourcentage et ETA",
+          "contenu": "Écris en {lang} une barre de progression en console avec pourcentage, vitesse et temps restant estimé.",
+          "tags": ["CLI", "progression", "pourcentage", "ETA"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "securite_defensive",
+      "nom": "🔒 Sécurité défensive",
+      "description": "Cryptographie, validation et audit",
+      "icone": "🔒",
+      "couleur": "#c0392b",
+      "prompts": [
+        {
+          "id": "hachage_mdp",
+          "titre": "Hachage de mots de passe",
+          "description": "Hachage sécurisé avec sel",
+          "contenu": "Montre en {lang} comment hacher et vérifier des mots de passe de façon sûre (sel, algorithme adapté, comparaison à temps constant).",
+          "tags": ["mots de passe", "hachage", "sel", "bcrypt", "sécurité"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "chiffrement_aes_gcm",
+          "titre": "Chiffrement AES-GCM",
+          "description": "Chiffrement de fichier authentifié",
+          "contenu": "Écris en {lang} des fonctions de chiffrement et déchiffrement de fichier avec AES-GCM, dérivation de clé et nonce unique.",
+          "tags": ["AES-GCM", "chiffrement", "authentifié", "nonce"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "verification_integrite",
+          "titre": "Vérification d'intégrité",
+          "description": "Empreintes SHA-256 de dossier",
+          "contenu": "Écris en {lang} un outil qui calcule et vérifie les empreintes SHA-256 d'un dossier à partir d'un manifeste.",
+          "tags": ["intégrité", "SHA-256", "manifeste", "vérification"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "validation_entrees",
+          "titre": "Validation d'entrées",
+          "description": "Assainissement contre injections",
+          "contenu": "Écris en {lang} des fonctions de validation et d'assainissement d'entrées utilisateur (email, URL, chemin de fichier) contre les injections.",
+          "tags": ["validation", "injection", "assainissement", "sécurité"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "analyse_logs_auth",
+          "titre": "Analyse de logs d'authentification",
+          "description": "Détection de tentatives échouées",
+          "contenu": "Écris en {lang} un script qui analyse un journal d'authentification et signale les tentatives de connexion échouées répétées par adresse IP.",
+          "tags": ["logs", "authentification", "détection", "IP"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "detection_secrets",
+          "titre": "Détection de secrets",
+          "description": "Scan de dépôt pour clés exposées",
+          "contenu": "Écris en {lang} un script qui parcourt un dépôt et détecte les secrets accidentellement commis (clés API, jetons) par expressions régulières.",
+          "tags": ["secrets", "détection", "regex", "scan", "clés API"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    },
+    {
+      "id": "concepts_documentation",
+      "nom": "📖 Concepts & documentation",
+      "description": "Explications, comparaisons et documentation",
+      "icone": "📖",
+      "couleur": "#8e44ad",
+      "prompts": [
+        {
+          "id": "expliquer_concept",
+          "titre": "Expliquer un concept",
+          "description": "Explication simple avec analogie",
+          "contenu": "Explique simplement le concept de {concept} en {lang}, avec une analogie et un court exemple de code.",
+          "tags": ["concept", "explication", "analogie", "pédagogie"],
+          "variables_locales": {"concept": "[nom du concept]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "comparer_approches",
+          "titre": "Comparer deux approches",
+          "description": "Avantages/inconvénients avec exemples",
+          "contenu": "Compare {approche_A} et {approche_B} en {lang} : avantages, inconvénients, cas d'usage, avec un exemple de chaque.",
+          "tags": ["comparaison", "approches", "avantages", "inconvénients"],
+          "variables_locales": {"approche_A": "[approche A]", "approche_B": "[approche B]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "readme_projet",
+          "titre": "README de projet",
+          "description": "README.md complet",
+          "contenu": "Rédige un README.md complet pour un projet {lang} : description, installation, utilisation, exemples, licence. Projet : {description_projet}.",
+          "tags": ["README", "documentation", "installation", "licence"],
+          "variables_locales": {"description_projet": "[décris le projet]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "message_commit",
+          "titre": "Message de commit",
+          "description": "Format Conventional Commits",
+          "contenu": "Rédige un message de commit clair (format Conventional Commits) pour les modifications suivantes :\n{modifications}",
+          "tags": ["commit", "Conventional Commits", "message", "Git"],
+          "variables_locales": {"modifications": "[décris les modifications]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "expression_reguliere",
+          "titre": "Expression régulière",
+          "description": "Regex avec explication détaillée",
+          "contenu": "Écris une expression régulière pour {motif} et explique chaque partie, avec des exemples qui correspondent et qui ne correspondent pas.",
+          "tags": ["regex", "expression régulière", "motif", "validation"],
+          "variables_locales": {"motif": "[décris le motif]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "plan_projet",
+          "titre": "Plan de projet",
+          "description": "Architecture et développement par étapes",
+          "contenu": "Propose une architecture et un plan de développement par étapes pour {projet} en {lang}.",
+          "tags": ["architecture", "plan", "développement", "étapes"],
+          "variables_locales": {"projet": "[décris le projet]"},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        },
+        {
+          "id": "bonnes_pratiques",
+          "titre": "Bonnes pratiques",
+          "description": "Liste avec exemples avant/après",
+          "contenu": "Liste les bonnes pratiques essentielles pour écrire du code {lang} propre et maintenable, avec un exemple avant/après.",
+          "tags": ["bonnes pratiques", "qualité", "maintenable", "exemples"],
+          "variables_locales": {},
+          "modele_cible": "yi-coder:1.5b",
+          "favori": false,
+          "usage_count": 0
+        }
+      ]
+    }
+  ],
+  "chaines_prompts": [
+    {
+      "id": "evolution_dirigee",
+      "nom": "🧬 Évolution dirigée",
+      "description": "Générer → Analyser → Refactoriser",
+      "etapes": [
+        {"prompt_ref": "fonction_utilitaire", "action": "generer"},
+        {"prompt_ref": "revue_code", "action": "analyser"},
+        {"prompt_ref": "refactoriser", "action": "refactoriser"}
+      ]
+    },
+    {
+      "id": "archeologie_code",
+      "nom": "🏺 Archéologie du code",
+      "description": "Expliquer → Documenter → Tester",
+      "etapes": [
+        {"prompt_ref": "expliquer_ligne_par_ligne", "action": "expliquer"},
+        {"prompt_ref": "ajouter_docstrings", "action": "documenter"},
+        {"prompt_ref": "tests_unitaires", "action": "tester"}
+      ]
+    },
+    {
+      "id": "miroir_voyager",
+      "nom": "🛰️ Miroir de Voyager",
+      "description": "Vue macro → Vue méso → Vue micro",
+      "etapes": [
+        {"prompt_ref": "plan_projet", "action": "vue_macro"},
+        {"prompt_ref": "expliquer_concept", "action": "vue_meso"},
+        {"prompt_ref": "complexite_algorithmique", "action": "vue_micro"}
+      ]
+    }
+  ]
+}
